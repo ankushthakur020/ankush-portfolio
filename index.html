@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#790B13">
+<title>Ankush Thakur — UI/UX Designer &amp; Front-End Developer</title>
+<meta name="description" content="Portfolio of Ankush Thakur, UI/UX Designer and Front-End Developer. Clean, responsive websites and thoughtful product interfaces, designed in Figma and built with HTML, CSS and JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="buddy" aria-hidden="true"><div><div class="eyes"><span class="eye"></span><span class="eye"></span></div><div class="mouth"></div></div><span class="blabel" id="buddyLabel">Hello</span></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" data-cursor="Home"><i>AT</i>Ankush&nbsp;Thakur</a>
+    <nav id="mainNav" aria-label="Main">
+      <a href="#tools">Tools</a><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark and light mode" data-cursor="Theme">☾</button>
+    <a class="btn magnetic" href="#contact" data-cursor="Say hi">Hire me ↗</a>
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="hero-center">
+      <span class="pill"><span class="dot"></span> Open to freelance projects &amp; design/front-end roles</span>
+      <p class="hero-hi">Hi, I'm</p>
+      <div class="hero-stage">
+        <h1><span>Ankush</span><span class="name-r"><span class="outline">Thakur</span><span class="hl">.</span></span></h1>
+      <div class="avatar-wrap">
+        <!-- Frameless avatar, reel-style: frames from a real animated video of
+             him (center -> look left -> center -> look right -> center -> look
+             up -> center -> wink), lime background chroma-keyed out into two
+             sprite sheets. JS scrubs through the actual video frames on a
+             canvas as the cursor moves, so the head turn is true video motion. -->
+        <button type="button" class="avatar-stage" id="avatarStage" data-cursor="That's me" aria-label="Animated avatar of Ankush Thakur. Activate to make him wink.">
+          <span class="avatar-frames" id="avatarFrames">
+            <img src="assets/avatar-center.webp" alt="" draggable="false">
+            <canvas id="avatarCanvas" width="432" height="457" aria-hidden="true"></canvas>
+          </span>
+          <span class="avatar-hint" id="avatarHint" aria-hidden="true"><span class="hint-mouse">👀 move your cursor — he follows</span><span class="hint-touch">👆 drag or tap him — he reacts</span></span>
+        </button>
+      </div>
+        <p class="side-note left">Designer who codes.<small>Interfaces designed in Figma, then built by hand.</small></p>
+        <p class="side-note right">Developer who designs.<small>One person, first sketch to shipped page — no hand-off gaps.</small></p>
+      </div>
+      <p class="role">UI/UX Designer <span>&amp;</span> Front-End Developer</p>
+      <p class="lede">I design <b>thoughtful product interfaces</b> and build <b>clean, responsive websites</b> — designed in Figma, built by hand in HTML, CSS and JavaScript.</p>
+      <div class="cta-row">
+        <a class="btn lime magnetic" href="#work" data-cursor="View work">View selected work ↓</a>
+        <a class="btn ghost magnetic" href="#resume" data-cursor="Resume">Resume</a>
+        <a class="btn ghost magnetic" href="#contact" data-cursor="Contact">Start a project</a>
+        <a class="btn ghost magnetic" href="https://www.linkedin.com/in/ankushthakur0/" target="_blank" rel="noopener" data-cursor="LinkedIn" aria-label="Ankush Thakur on LinkedIn (opens in a new tab)"><span class="in-icon" aria-hidden="true">in</span>LinkedIn ↗</a>
+      </div>
+      <div class="hero-meta">
+        <span>🎓 Langara College, 2025</span><span>🛠 Figma · VS Code · WordPress</span>
+      </div>
+    </div>
+
+    <div class="stats rv" id="stats">
+      <div class="stat"><b><span data-count="7">0</span><em>+</em></b><span>Projects featured below</span></div>
+      <div class="stat"><b><span data-count="2">0</span></b><span>Credentials — BCA + Langara diploma</span></div>
+      <div class="stat"><b>~<span data-count="8">0</span></b><span>People supervised at Chevron</span></div>
+      <div class="stat"><b><span data-count="3">0</span></b><span>Languages — EN / HI / PA</span></div>
+    </div>
+  </div>
+
+  <div class="marquee-wrap"><div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div></div>
+
+  <!-- TOOLS -->
+  <section id="tools"><div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="kicker">Tools I use</p><h2>My everyday<br>toolkit.</h2></div>
+      <p>Design in Figma, build in VS Code, ship clean and responsive — these are the tools behind every project below.</p>
+    </div>
+    <div class="tools-grid">
+      <div class="tool rv" data-cursor="Figma"><span class="tic">F</span><b>Figma</b><p>UI/UX design, wireframes, prototypes and design systems.</p></div>
+      <div class="tool rv" data-cursor="Photoshop"><span class="tic">Ps</span><b>Adobe Photoshop</b><p>Photo editing, image retouching and visual design work.</p></div>
+      <div class="tool rv" data-cursor="Illustrator"><span class="tic">Ai</span><b>Adobe Illustrator</b><p>Vector graphics, logos and illustration work.</p></div>
+      <div class="tool rv" data-cursor="After Effects"><span class="tic">Ae</span><b>Adobe After Effects</b><p>Motion graphics — used for the WellQuest capstone.</p></div>
+      <div class="tool rv" data-cursor="VS Code"><span class="tic">&lt;/&gt;</span><b>VS Code</b><p>Where every design becomes a real, hand-coded page.</p></div>
+      <div class="tool rv" data-cursor="HTML5"><span class="tic">H5</span><b>HTML5</b><p>Semantic, accessible structure for every page.</p></div>
+      <div class="tool rv" data-cursor="CSS3"><span class="tic">C3</span><b>CSS3</b><p>Responsive layouts, animation and polished detail.</p></div>
+      <div class="tool rv" data-cursor="JavaScript"><span class="tic">JS</span><b>JavaScript</b><p>Interactions, filters, modals and forms that feel alive.</p></div>
+      <div class="tool rv" data-cursor="WordPress"><span class="tic">W</span><b>WordPress</b><p>Editable websites clients can update themselves.</p></div>
+      <div class="tool rv" data-cursor="AI workflows"><span class="tic">AI</span><b>AI Workflows</b><p>AI-assisted research, content and design exploration.</p></div>
+      <div class="tool rv" data-cursor="Responsive"><span class="tic">▦</span><b>Responsive Design</b><p>Every layout checked phone-first, then scaled up.</p></div>
+    </div>
+  </div></section>
+
+  <!-- WORK -->
+  <section id="work"><div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="kicker">Selected work</p><h2>Case studies,<br>not just screenshots.</h2></div>
+      <p>Every project opens as a proper case study — the problem, three key challenges, old vs. new side by side, and the reasoning behind the design. Concepts and samples are labelled honestly.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="chip on" data-filter="all">All work</button>
+      <button class="chip" data-filter="websites">Websites</button>
+      <button class="chip" data-filter="uiux">UI/UX</button>
+      <button class="chip" data-filter="apps">Apps</button>
+    </div>
+    <div class="work-grid" id="workGrid"></div>
+  </div></section>
+
+  <!-- SERVICES -->
+  <section id="services"><div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="kicker">Services</p><h2>What I can<br>build for you.</h2></div>
+      <p>Interfaces people actually understand, and websites that stay fast and clear on every screen.</p>
+    </div>
+    <div class="acc rv" id="accordion">
+      <div class="acc-item open">
+        <button class="acc-btn" aria-expanded="true"><span class="num">01</span>Website design &amp; landing pages<span class="plus">+</span></button>
+        <div class="acc-panel"><div class="acc-panel-in">Fast, mobile-first websites and landing pages — clear hierarchy, honest copy space, and one obvious next action.
+          <ul><li>One-page sites and full multi-page builds</li><li>Contact and booking flows that are obvious on a phone</li><li>Redesigns of sites that look dated or load slowly</li></ul></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false"><span class="num">02</span>UI/UX design in Figma<span class="plus">+</span></button>
+        <div class="acc-panel"><div class="acc-panel-in">Product interfaces designed around the real task — clear hierarchy, honest labels, and flows a first-time user can finish without help.
+          <ul><li>Wireframes to polished, developer-ready screens</li><li>Case-study thinking: problem first, pixels second</li><li>Design systems with reusable components</li></ul></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false"><span class="num">03</span>Front-end development<span class="plus">+</span></button>
+        <div class="acc-panel"><div class="acc-panel-in">Hand-coded, responsive front-ends with the interactions that make a site feel alive — without bloating it.
+          <ul><li>Semantic HTML, modern CSS, vanilla JavaScript</li><li>Scroll reveals, filters, modals, forms with validation</li><li>Accessible, reduced-motion friendly, fast on mobile</li></ul></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false"><span class="num">04</span>Prototyping &amp; design systems<span class="plus">+</span></button>
+        <div class="acc-panel"><div class="acc-panel-in">Clickable Figma prototypes and reusable components, so a design can be tested and handed over without guesswork.
+          <ul><li>Interactive prototypes for user testing</li><li>Reusable components, styles and variants</li><li>Developer-ready specs and assets</li></ul></div></div>
+      </div>
+    </div>
+    <div class="skills rv" aria-label="Core skills">
+      <span>UI/UX Design</span><span>Web &amp; Mobile Design</span><span>Figma</span><span>Adobe Photoshop</span><span>Adobe Illustrator</span><span>Adobe After Effects</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>WordPress</span><span>Responsive Design</span><span>Landing Pages</span><span>Prototyping</span><span>AI Workflows</span><span>Retail Operations</span><span>Team Supervision</span><span>Scheduling</span><span>Inventory</span><span>Customer Service</span><span>Sales Outreach</span>
+    </div>
+  </div></section>
+
+  <!-- PROCESS + WHY -->
+  <section id="process"><div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="kicker">How it works</p><h2>From first sketch<br>to shipped page.</h2></div>
+      <p>Design first, code second — you approve how it looks in Figma before a single line is built.</p>
+    </div>
+    <div class="steps rv">
+      <div class="step"><span class="n">01</span><b>Understand</b><p>Start with the problem and the user — what needs to happen, and what gets in the way today.</p></div>
+      <div class="step"><span class="n">02</span><b>Design in Figma</b><p>Wireframes first, then polished screens you can click through as a prototype.</p></div>
+      <div class="step"><span class="n">03</span><b>Build</b><p>Approved design gets hand-coded in VS Code — fast, mobile-first, no bloated templates.</p></div>
+      <div class="step"><span class="n">04</span><b>Review &amp; refine</b><p>Check every screen on a real phone, fix the friction, tighten the details.</p></div>
+      <div class="step"><span class="n">05</span><b>Launch</b><p>Ship it clean, then keep improving from real feedback.</p></div>
+    </div>
+    <p class="kicker rv" style="margin-top:52px">Why work with me</p>
+    <div class="why-grid">
+      <div class="why rv"><span class="ic">🛠</span><b>Design + code, one person</b><p>Figma to VS Code with no hand-off gaps — what gets designed is what gets built.</p></div>
+      <div class="why rv"><span class="ic">ਅ</span><b>Your language</b><p>English, Hindi and Punjabi — explain what you need in whichever language is easiest.</p></div>
+      <div class="why rv"><span class="ic">▦</span><b>I run a store too</b><p>Real retail operations experience — scheduling, inventory, cash, customers. I design for how small businesses actually work.</p></div>
+      <div class="why rv"><span class="ic">🎓</span><b>Trained designer-developer</b><p>Langara Post-Degree Diploma in Web and Mobile Design/Development (2025), on top of a BCA.</p></div>
+      <div class="why rv"><span class="ic">✎</span><b>Design before code</b><p>You see and click through the Figma design before anything is built.</p></div>
+      <div class="why rv"><span class="ic">✓</span><b>Honest labelling</b><p>Concepts, samples and academic projects on this page are labelled as exactly what they are.</p></div>
+    </div>
+  </div></section>
+
+  <!-- ABOUT -->
+  <section id="about"><div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="kicker">About</p><h2>Retail floor to<br>design studio.</h2></div>
+      <p>I supervise a busy store by day — which means I design for real people, real queues, and zero patience for confusing screens.</p>
+    </div>
+    <div class="about-grid">
+      <div class="panel rv">
+        <img class="about-avatar" src="assets/avatar-about.webp" alt="3D avatar of Ankush Thakur"><h3>Hi, I'm Ankush 👋</h3>
+        <p>I'm a <b>UI/UX Designer &amp; Front-End Developer</b>, originally from Jalandhar, Punjab. I finished Langara College's Post-Degree Diploma in Web and Mobile Design/Development in 2025, on top of a BCA from Guru Nanak Dev University.</p>
+        <p>Alongside design, I work as a <b>Retail Sales Supervisor at Chevron in Burnaby</b>, leading a team of about eight. That front-line experience shapes how I design: if a tired customer at 11&nbsp;pm can't figure it out, it isn't finished.</p>
+        <p>I'm open to <b>freelance website and UI/UX projects</b>, and to <b>junior design / front-end roles</b> where I can grow with a product team.</p>
+        <div class="langs"><span>English</span><span>हिन्दी Hindi</span><span>ਪੰਜਾਬੀ Punjabi</span></div>
+      </div>
+      <div class="panel rv">
+        <h3>Experience &amp; education</h3>
+        <div class="timeline">
+          <div class="tl"><span class="when">Aug 2025 — now</span><div><b>Retail Sales Supervisor — Chevron, Burnaby (Willingdon / Cascade)</b><span>Promoted Aug 2025 · supervises ~8 employees · scheduling &amp; supervision, customer service, cash handling, sales, inventory, weekly ordering</span></div></div>
+          <div class="tl"><span class="when">Apr 2024 — 2025</span><div><b>Cashier — Chevron, Burnaby</b><span>Customer service, POS and cash handling</span></div></div>
+          <div class="tl"><span class="when">Jan 2023 — Apr 2024</span><div><b>Cashier / Customer Service — Husky</b><span>Front-line retail service and store operations</span></div></div>
+          <div class="tl"><span class="when">2019 — Sep 2022</span><div><b>IT Executive — India</b><span>IT support and systems work (details available on request)</span></div></div>
+          <div class="tl"><span class="when">2025</span><div><b>Langara College — Post-Degree Diploma</b><span>Web and Mobile Design/Development, completed May 2025 · capstone: WellQuest (UI/UX role)</span></div></div>
+          <div class="tl"><span class="when">2016 — 2019</span><div><b>BCA — Guru Nanak Dev University</b><span>Bachelor of Computer Applications, India · WES-assessed</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- CREATIVE LAB -->
+  <section id="lab"><div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="kicker">More work</p><h2>Creative lab &amp;<br>side projects.</h2></div>
+      <p>Brands, content and concepts I'm building on the side — each labelled with its honest status.</p>
+    </div>
+    <div class="lab-grid">
+<div class="lab rv"><div class="lab-thumb lt-abhi"><span class="badge">Website concept</span><div class="lab-visual mini-site" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i></div><div class="in"><h4>Abhi the Barber</h4><p>Fresh cuts · Beard shaping · Hot towel finish</p><div class="price-row"><span>Skin fade</span><b>$35</b></div><div class="price-row"><span>Cut + beard</span><b>$50</b></div><div class="site-actions"><span class="acc">Book a chair</span><span class="ghost">Call</span></div></div></div></div><div class="lab-body"><p class="context">Website concept · Barbering</p><h3>Abhi the Barber</h3><p>A portfolio and booking website concept for a barber — services, prices, gallery and a one-tap booking flow designed mobile-first.</p><span class="status">Concept</span></div></div>
+<div class="lab rv"><div class="lab-thumb lt-ordivo"><span class="badge">Brand concept</span><div class="lab-visual pouch" aria-hidden="true"><b>ORDIVO</b><span>Matte black · Minimal</span></div></div><div class="lab-body"><p class="context">Brand &amp; product design · India</p><h3>ORDIVO</h3><p>A premium minimalist accessories brand concept for India — matte black, minimal tonal branding, clean ivory packaging. Design direction is set; launch is still being worked out.</p><span class="status">In development — not launched</span></div></div>
+<div class="lab rv"><div class="lab-thumb lt-quiet"><span class="badge">Content brand</span><div class="lab-visual reel" aria-hidden="true"><span class="moon"></span><b>Why your mind replays everything at 2 a.m.</b><span>The Quiet Theory</span></div></div><div class="lab-body"><p class="context">Content brand · Instagram / YouTube</p><h3>The Quiet Theory</h3><p>A faceless psychology and self-development brand with a minimal, premium visual style — short-form content designed to feel calm, not loud.</p><span class="status">Early-stage content brand</span></div></div>
+<div class="lab rv"><div class="lab-thumb lt-yt"><span class="badge">YouTube</span><div class="lab-visual yt" aria-hidden="true"><b>AI workflows for freelancers</b><span class="play">▶</span><span class="handle">@ankushthakur6134</span><span class="dur">AI · WORKFLOW</span></div></div><div class="lab-body"><p class="context">YouTube · AI workflows</p><h3>Ankush on YouTube</h3><p>Practical AI workflows for freelancers and small businesses on my personal channel, <a href="https://www.youtube.com/@ankushthakur6134" target="_blank" rel="noopener">@ankushthakur6134</a>.</p><span class="status">Active channel</span></div></div>
+</div>
+</div></section>
+
+<!-- RESUME -->
+  <section id="resume"><div class="wrap">
+    <div class="resume-shell rv">
+      <div class="resume-grid">
+        <div>
+          <p class="kicker">Resume</p>
+          <h2>One page.<br>Same identity.</h2>
+          <p class="resume-intro">A clean, ATS-friendly resume that matches this portfolio — balanced for freelance clients and tech employers. Download a copy or print this section straight from your browser.</p>
+          <div class="resume-actions">
+            <button class="btn lime magnetic" id="dlResume" data-cursor="Download">Download resume ↓</button>
+            <button class="btn ghost magnetic" id="copyResume" data-cursor="Copy">Copy as text</button>
+            <a class="btn ghost magnetic" href="https://www.linkedin.com/in/ankushthakur0/" target="_blank" rel="noopener" data-cursor="LinkedIn" aria-label="Ankush Thakur on LinkedIn (opens in a new tab)"><span class="in-icon" aria-hidden="true">in</span>LinkedIn ↗</a>
+          </div>
+          <p id="resumeMsg" role="status"></p>
+          <div class="resume-avatar"><img src="assets/avatar-center.webp" alt="3D avatar of Ankush Thakur" loading="lazy"></div>
+        </div>
+        <article class="paper" aria-label="Resume preview">
+          <h3>Ankush Thakur</h3>
+          <p class="r-role">UI/UX Designer &amp; Front-End Developer</p>
+          <p class="r-meta">thakurankush020@gmail.com · <a href="https://www.linkedin.com/in/ankushthakur0/" target="_blank" rel="noopener" aria-label="Ankush Thakur on LinkedIn (opens in a new tab)">linkedin.com/in/ankushthakur0</a></p>
+          <h4>Summary</h4>
+          <p>Designer-developer building clean, responsive websites and product interfaces. Langara Web &amp; Mobile Design/Development graduate (2025) with front-line retail supervision experience — designs for real users under real time pressure.</p>
+          <h4>Skills</h4>
+          <p>UI/UX Design · Web/Mobile Design · Figma · Adobe Photoshop · Adobe Illustrator · Adobe After Effects · VS Code · HTML5 · CSS3 · JavaScript · WordPress · Responsive Design · Landing Pages · Prototyping · AI Workflows · Retail Operations · Team Supervision · Scheduling · Inventory · Customer Service · Sales Outreach</p>
+          <h4>Projects</h4>
+          <ul>
+            <li><b>TallyAisle</b> — inventory-counting app concept for small stores</li>
+            <li><b>WellQuest</b> — Langara capstone (8-person team), UI/UX role: fitness/nutrition app connecting customers with nutritional coaches</li>
+            <li><b>LoanEase</b> — Canadian student loans &amp; scholarships platform (team project)</li>
+            <li><b>StyleConnect</b> — beauty, grooming &amp; wellness booking marketplace (integrated project)</li>
+            <li><b>Brunchwood</b> — café landing-page design, desktop + mobile</li>
+            <li><b>Fresh Fades / Leon's Driving School / Abhi the Barber</b> — sample website concepts</li>
+            <li><b>ORDIVO</b> — premium accessories brand/product design concept (in development)</li>
+            <li><b>The Quiet Theory + YouTube @ankushthakur6134</b> — content brands</li>
+          </ul>
+          <h4>Experience</h4>
+          <div class="r-row"><b>Retail Sales Supervisor, Chevron Burnaby</b><span>Aug 2025 — now</span></div>
+          <p>Supervises ~8 staff · scheduling, customer service, cash handling, sales, inventory, weekly ordering.</p>
+          <div class="r-row"><b>Cashier, Chevron Burnaby</b><span>Apr 2024 — 2025</span></div>
+          <div class="r-row"><b>Cashier / Customer Service, Husky</b><span>Jan 2023 — Apr 2024</span></div>
+          <div class="r-row"><b>IT Executive, India</b><span>2019 — Sep 2022</span></div>
+          <h4>Education</h4>
+          <div class="r-row"><b>Langara College — Post-Degree Diploma, Web &amp; Mobile Design/Dev</b><span>May 2025</span></div>
+          <div class="r-row"><b>Guru Nanak Dev University — BCA (WES-assessed)</b><span>2016 — 2019</span></div>
+          <h4>Languages</h4>
+          <p>English · Hindi · Punjabi</p>
+        </article>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- FAQ -->
+  <section id="faq"><div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="kicker">FAQ</p><h2>Questions people<br>actually ask.</h2></div>
+      <p>Straight answers about how I work. Anything else — just message me.</p>
+    </div>
+    <div class="faq rv">
+      <details><summary>How long does a project take?</summary><p class="a">It depends on scope — a focused landing page is much quicker than a full product interface. I'll give you a clear timeline before we start, and design in Figma first so there are no surprises.</p></details>
+      <details><summary>Can I see the design before it's built?</summary><p class="a">Yes — that's how I work. You review and click through the <b>Figma design</b> first, and only once it looks right do I build it in VS Code.</p></details>
+      <details><summary>What do you need from me?</summary><p class="a">A clear picture of the goal, your content (text, prices, hours, photos) and your logo if you have one. Missing pieces are fine — I'll tell you what's worth adding.</p></details>
+      <details><summary>What tools do you use?</summary><p class="a"><b>Figma</b> for design and prototyping, <b>Adobe Photoshop</b> and <b>Adobe Illustrator</b> for image and vector work, <b>Adobe After Effects</b> for motion graphics, <b>VS Code</b> with <b>HTML5, CSS3 and JavaScript</b> for building, <b>WordPress</b> when a site needs to be editable, and <b>AI workflows</b> for research and exploration.</p></details>
+      <details><summary>Do you help with domain and hosting?</summary><p class="a">Yes — I guide you through choosing and buying your domain (you own it, in your name) and getting hosting set up, then launch the site on it.</p></details>
+      <details><summary>What languages can we work in?</summary><p class="a">English, Hindi or Punjabi — whichever you're most comfortable in.</p></details>
+      <details><summary>I'm hiring for a design / front-end role. Are you available?</summary><p class="a">Yes — I'm open to junior UI/UX and front-end roles alongside freelance work. The case studies and one-page resume above are the fastest way to see how I think and build.</p></details>
+    </div>
+  </div></section>
+
+  <!-- CONTACT -->
+  <section id="contact"><div class="wrap">
+    <div class="contact-grid">
+      <div class="rv">
+        <p class="kicker">Contact</p>
+        <h2>Let's build<br>something clean.</h2>
+        <p style="color:var(--ink2);margin:18px 0 26px;max-width:420px">A website, a product interface that needs untangling, or a role on your team — tell me what you're working on. I reply in English, Hindi or Punjabi.</p>
+        <a class="big-mail" href="mailto:thakurankush020@gmail.com" data-cursor="Email me">thakurankush020@gmail.com</a>
+        <div class="copy-row">
+          <button class="btn ghost magnetic" id="copyEmail" data-cursor="Copy">Copy email</button>
+          <a class="btn ghost magnetic" href="https://www.linkedin.com/in/ankushthakur0/" target="_blank" rel="noopener" data-cursor="LinkedIn" aria-label="Ankush Thakur on LinkedIn (opens in a new tab)"><span class="in-icon" aria-hidden="true">in</span>LinkedIn ↗</a>
+          <span id="copyMsg" role="status"></span>
+        </div>
+        <div class="hero-meta"><span>🕐 Pacific Time</span><span>🗣 English · Hindi · Punjabi</span></div>
+      </div>
+      <form id="contactForm" novalidate class="rv">
+        <div class="field" id="f-name"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="e.g. Priya Sharma"><p class="err">Please add your name.</p></div>
+        <div class="field" id="f-email"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><p class="err">That email doesn't look complete.</p></div>
+        <div class="field"><label for="type">What do you need?</label>
+          <select id="type" name="type"><option>Website design</option><option>UI/UX design</option><option>Front-end development</option><option>Job opportunity</option><option>Something else</option></select></div>
+        <div class="field" id="f-msg"><label for="msg">Tell me about it</label><textarea id="msg" name="msg" rows="4" placeholder="What are you building, and what does success look like?"></textarea><p class="err">A sentence or two helps me reply properly.</p></div>
+        <button class="btn lime magnetic" type="submit" data-cursor="Send" style="width:100%;justify-content:center">Send via email ↗</button>
+        <p class="form-note">This opens your email app with the message ready to send — nothing is stored on this page.</p>
+      </form>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap foot">
+  <span><b>Ankush Thakur</b> — UI/UX Designer &amp; Front-End Developer</span>
+  <span>Designed in Figma, hand-coded with HTML/CSS/JS</span>
+  <a href="https://www.linkedin.com/in/ankushthakur0/" target="_blank" rel="noopener" data-cursor="LinkedIn" aria-label="Ankush Thakur on LinkedIn (opens in a new tab)"><span class="in-icon" aria-hidden="true">in</span>LinkedIn ↗</a>
+  <span>© 2026</span>
+</div></footer>
+
+<button id="toTop" aria-label="Back to top" data-cursor="Top">↑</button>
+
+<!-- CASE STUDY MODAL -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="csTitle">
+  <div class="sheet">
+    <div class="sheet-head"><span class="mono" id="csCrumb">Case study</span><button class="close" id="csClose" aria-label="Close case study">✕</button></div>
+    <div class="sheet-body" id="csBody"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
