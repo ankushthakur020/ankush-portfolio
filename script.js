@@ -141,23 +141,34 @@ brunchwood:{acc:"#e8a04c",tools:"Figma",timeline:"Landing-page design · desktop
 PROJECTS.forEach(function(p){var e=EXTRA[p.id];for(var k in e)p[k]=e[k]});
 function rowHTML(icon,title,sub,num){return '<div class="scr-row"><span class="scr-ico">'+icon+'</span><div><b>'+title+'</b><span>'+sub+'</span></div><span class="num">'+num+'</span></div>'}
 function phoneShell(p,inner){return '<div class="mock app-phone" style="--acc:'+p.acc+';--acc-ink:'+(p.accInk||'#24070C')+'" aria-hidden="true"><div class="notch"></div>'+inner+'</div>'}
+function shotHTML(cls,d){
+  return '<span class="mock shot-wrap '+cls+'" style="aspect-ratio:'+d[2]+'/'+d[3]+'">'
+    +'<img class="shot-img" src="'+d[0]+'" alt="'+d[1]+'" width="'+d[2]+'" height="'+d[3]+'" loading="lazy" decoding="async"></span>';
+}
+/* fade screenshots in over their skeleton once loaded (capture: load doesn't bubble) */
+function shotDone(e){
+  var t=e.target;
+  if(t&&t.classList&&t.classList.contains("shot-img")&&t.parentNode)t.parentNode.classList.add("loaded");
+}
+document.addEventListener("load",shotDone,true);
+document.addEventListener("error",shotDone,true);
 function screenHTML(p,v){
  v=v||0;
  if(p.id==="wellquest"){
-  var wq=[["assets/wellquest-1-customer-dashboard.png","WellQuest customer dashboard — caloric overview, today target and coach appointment"],
-          ["assets/wellquest-2-choose-your-side.png","WellQuest choose your side screen — customer or nutritional coach"],
-          ["assets/wellquest-3-progress.png","WellQuest progress screen — weight and calorie tracking"],
-          ["assets/wellquest-4-coach-customers.png","WellQuest coach view — my customers list"]];
+  var wq=[["assets/wellquest-1-customer-dashboard.webp","WellQuest customer dashboard — caloric overview, today target and coach appointment",393,1175],
+          ["assets/wellquest-2-choose-your-side.webp","WellQuest choose your side screen — customer or nutritional coach",393,852],
+          ["assets/wellquest-3-progress.webp","WellQuest progress screen — weight and calorie tracking",386,1200],
+          ["assets/wellquest-4-coach-customers.webp","WellQuest coach view — my customers list",393,846]];
   var w=wq[Math.min(v,3)];
-  return '<img class="mock real-shot shot-phone" src="'+w[0]+'" alt="'+w[1]+'" loading="lazy">';
+  return shotHTML("shot-phone",w);
  }
  if(p.id==="loanease"){
-  var le=[["assets/loanease-2-dashboard.png","LoanEase dashboard — budget pockets, goals, credit score and interest calculator"],
-          ["assets/loanease-1-landing.png","LoanEase landing page — Finance Your Future Easily"],
-          ["assets/loanease-3-loans.png","LoanEase loans listing page"],
-          ["assets/loanease-4-scholarships.png","LoanEase scholarships listing page"]];
+  var le=[["assets/loanease-2-dashboard.webp","LoanEase dashboard — budget pockets, goals, credit score and interest calculator",1200,776],
+          ["assets/loanease-1-landing.webp","LoanEase landing page — Finance Your Future Easily",519,1200],
+          ["assets/loanease-3-loans.webp","LoanEase loans listing page",1200,956],
+          ["assets/loanease-4-scholarships.webp","LoanEase scholarships listing page",1200,956]];
   var l=le[Math.min(v,3)];
-  return '<img class="mock real-shot shot-wide" src="'+l[0]+'" alt="'+l[1]+'" loading="lazy">';
+  return shotHTML("shot-wide",l);
  }
  if(p.id==="tallyaisle"){
   if(v===1)return phoneShell(p,'<div class="scr-top"><span class="scr-logo">Tally<i>Aisle</i></span><span class="scr-chip">Photo 3 of 6</span></div><p class="scr-h">Review count</p><p class="scr-sub">Shelf photo · Aisle 4 — drinks</p><div class="scr-card">'+rowHTML("🥤","Cola 355 ml","By denomination · $1.25","×24")+rowHTML("🧃","Juice boxes","By category · kids","×18")+rowHTML("💧","Water 500 ml","By denomination · $0.99","×36")+'</div><div class="scr-btn acc">Confirm this photo ✓</div>');
@@ -288,13 +299,18 @@ nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",functio
 
 /* ---------- scroll: progress, active nav, to-top ---------- */
 var sections=["tools","work","services","process","about","lab","resume","faq","contact"];
-window.addEventListener("scroll",function(){
+var scrollTicking=false;
+function onScrollFrame(){
+  scrollTicking=false;
   var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
   document.getElementById("progress").style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
   document.getElementById("toTop").classList.toggle("show",h.scrollTop>600);
   var current="";
   sections.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<160)current=id});
   nav.querySelectorAll("a").forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+current)});
+}
+window.addEventListener("scroll",function(){
+  if(!scrollTicking){scrollTicking=true;requestAnimationFrame(onScrollFrame)}
 },{passive:true});
 document.getElementById("toTop").addEventListener("click",function(){window.scrollTo({top:0,behavior:reduced?"auto":"smooth"})});
 
@@ -327,9 +343,15 @@ document.querySelectorAll(".acc-item").forEach(function(item){
     if(!was){item.classList.add("open");sync()}
   });
 });
+var resizeTicking=false;
 window.addEventListener("resize",function(){
-  var open=document.querySelector(".acc-item.open .acc-panel");
-  if(open)open.style.maxHeight=open.scrollHeight+"px";
+  if(resizeTicking)return;
+  resizeTicking=true;
+  requestAnimationFrame(function(){
+    resizeTicking=false;
+    var open=document.querySelector(".acc-item.open .acc-panel");
+    if(open)open.style.maxHeight=open.scrollHeight+"px";
+  });
 });
 
 /* ---------- tilt + magnetic ---------- */
@@ -396,17 +418,24 @@ if(finePointer&&!reduced){
             desiredSeg:desiredSeg,desiredP:+desiredP.toFixed(3)};
   };
 
-  /* preload sprite sheets progressively; poster center frame shows until then */
+  /* sprite sheets load after first paint (idle time, low priority) so they
+     never block the hero; poster center frame shows until they arrive */
   var loaded=0;
-  ["assets/avatar-sheet-1.webp","assets/avatar-sheet-2.webp"].forEach(function(src,i){
-    var img=new Image();
-    img.onload=function(){
-      sheets[i]=img;
-      var done=function(){if(++loaded===2){live=true;draw();stage.classList.add("live")}};
-      if(img.decode)img.decode().then(done).catch(done);else done();
-    };
-    img.src=src;
-  });
+  function loadSheets(){
+    ["assets/avatar-sheet-1.webp","assets/avatar-sheet-2.webp"].forEach(function(src,i){
+      var img=new Image();
+      img.decoding="async";
+      if("fetchPriority" in img)img.fetchPriority="low";
+      img.onload=function(){
+        sheets[i]=img;
+        var done=function(){if(++loaded===2){live=true;draw();stage.classList.add("live")}};
+        if(img.decode)img.decode().then(done).catch(done);else done();
+      };
+      img.src=src;
+    });
+  }
+  if(window.requestIdleCallback)requestIdleCallback(loadSheets,{timeout:1500});
+  else setTimeout(loadSheets,350);
 
   if("IntersectionObserver" in window){
     new IntersectionObserver(function(en){visible=en[0].isIntersecting},{threshold:0.05}).observe(stage);
@@ -442,8 +471,14 @@ if(finePointer&&!reduced){
   stage.addEventListener("pointermove",function(e){
     if(Math.hypot(e.clientX-downX,e.clientY-downY)>12)dragged=true;
   },{passive:true});
+  var aimTicking=false;
   window.addEventListener("scroll",function(){
-    if(pointerX!==null&&performance.now()-lastPointerAt<3500)aimAt(pointerX,pointerY);
+    if(aimTicking)return;
+    aimTicking=true;
+    requestAnimationFrame(function(){
+      aimTicking=false;
+      if(pointerX!==null&&performance.now()-lastPointerAt<3500)aimAt(pointerX,pointerY);
+    });
   },{passive:true});
   document.addEventListener("mouseleave",function(){lastPointerAt=performance.now()-2900});
 

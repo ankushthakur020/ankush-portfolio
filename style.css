@@ -512,10 +512,19 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:34px 0 calc(34px
 .cs-hero .real-shot{transform:none}
 .cs-hero .shot-phone{width:230px;height:520px}
 .cs-hero .shot-wide{width:min(760px,94%);height:auto;max-height:540px;object-fit:cover}
-.screen-card .real-shot{margin:0 auto}
+.screen-card .shot-wrap{margin:0 auto}
 .screen-card .shot-phone{width:196px;height:400px}
 .screen-card .shot-wide{width:100%;height:250px}
-.solution .real-shot{margin:0 auto}
+.solution .shot-wrap{margin:0 auto}
 .solution .shot-phone{width:200px;height:420px}
 .solution .shot-wide{width:100%;height:270px}
 @media(max-width:560px){.shot-wide{height:262px}.cs-hero .shot-phone{width:205px;height:460px}.screen-card .shot-phone{width:180px;height:370px}}
+/* speed + polish: skeleton shimmer behind case-study screenshots while they
+   lazy-load; burgundy/ivory tones, image fades in on load, box is sized by
+   width/height + aspect-ratio so nothing shifts */
+.shot-wrap{position:relative;overflow:hidden;background:linear-gradient(100deg,var(--soft) 40%,color-mix(in srgb,var(--rose) 42%,var(--soft)) 50%,var(--soft) 60%);background-size:200% 100%;animation:shotShimmer 1.4s linear infinite}
+.shot-wrap.loaded{animation:none}
+.shot-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;opacity:0;transition:opacity .5s ease}
+.shot-wrap.loaded img{opacity:1}
+@keyframes shotShimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.shot-wrap{animation:none}.shot-wrap img{transition:none}}
